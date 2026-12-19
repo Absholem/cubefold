@@ -1,1 +1,0 @@
-{"name":"cubefold","private":true,"type":"module","scripts":{"test":"node tests/photos.js && node tests/adaptation.js && node tests/lighting.js && node tests/verify.js"}}

@@ -1,9 +1,0 @@
-node_modules/
-coverage/
-.DS_Store
-Thumbs.db
-.env
-.env.*
-.openai/
-*.ppm
-*.tar
