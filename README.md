@@ -1,6 +1,6 @@
 # Cubefold
 
-[Open the 5×5 cube solver](https://cubefold-5x5.surprisingamity2.chatgpt.site)
+[Open the 5×5 cube solver on GitHub Pages](https://absholem.github.io/cubefold/)
 
 Cubefold turns six face photos into an animated, step-by-step solution for a 5×5 cube. It runs in a phone or desktop browser. You can also enter the sticker colors by hand or try a sample cube.
 
@@ -28,7 +28,11 @@ The app is plain HTML, CSS, and JavaScript. Serve the contents of `dist/` from a
 python3 -m http.server 8000 --directory dist
 ```
 
-Open [localhost on port 8000](http://localhost:8000). For a phone accessing a remote host, use HTTPS for live camera access. Photo upload and manual entry are available when live camera access is unavailable. The desktop QR code points to the hosted Cubefold app.
+Open [localhost on port 8000](http://localhost:8000). For a phone accessing a remote host, use HTTPS for live camera access. Photo upload and manual entry are available when live camera access is unavailable. The desktop QR code opens the GitHub Pages site on your phone.
+
+## GitHub Pages
+
+GitHub Pages serves the root of the `gh-pages` branch. To publish a new release, copy the contents of `dist/` from `main` to the root of `gh-pages` and keep the `.nojekyll` file. Changes to `main` alone do not update the live site.
 
 ## Tests
 
