@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9">
+<meta name="description" content="Solve your 5×5 cube from six photos or enter its colors by hand. Check your scan, then follow an interactive 3D walkthrough.">
+<title>Cubefold · 5×5 Cube Solver</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link href="./style.css" rel="stylesheet">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="nav">
+ <div class="wrap">
+  <div class="brand"><img src="./mark.svg" alt="" width="37" height="39">Cubefold</div>
+  <div class="navtools">
+   <button class="flat mobilelink" data-action="phone"><span data-icon="phone"></span>Open on phone</button>
+   <button class="flat help" data-action="guide"><span data-icon="help"></span>How to use</button>
+   <span class="divider"></span>
+   <button id="theme" data-action="theme" class="round flat" aria-label="Switch to dark mode" title="Switch to dark mode"><span data-icon="moon"></span></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="mainhead">
+  <h1>5×5 Cube Solver</h1>
+  <ol class="steps" aria-label="Solving progress"></ol>
+ </div>
+ <div id="workspace">
+  <section class="preview" aria-label="Interactive cube">
+   <div class="mesh"></div>
+   <div class="topline">
+    <div class="previewtitle"><span data-icon="cube"></span><span id="previewname">3D preview</span></div>
+    <div class="tools">
+     <button class="round ghost" data-action="reset-view" title="Reset view" aria-label="Reset view"><span data-icon="reset"></span></button>
+     <button class="round ghost" data-action="expand" id="expand" title="Expand preview" aria-label="Expand preview"><span data-icon="expand"></span></button>
+    </div>
+   </div>
+   <div class="scene"><div class="shadow"></div><canvas id="cube" tabindex="0" aria-label="3D cube. Drag or use the arrow keys to rotate."></canvas></div>
+   <div class="previewbottom"><div class="rotatehint"><span data-icon="rotate"></span>Drag to rotate</div><div id="layer-toggle"></div></div>
+  </section>
+  <section class="panel" id="panel" aria-label="Cube solver controls"></section>
+ </div>
+ <footer>
+  <span><span data-icon="shield"></span>Photos stay on your device</span>
+  <div id="foottools"></div>
+ </footer>
+</main>
+<dialog id="dialog" aria-labelledby="modal-title"><div id="sheet"></div></dialog>
+<input type="file" accept="image/*" id="upload" hidden>
+<input type="file" accept="image/*" capture="environment" id="capture" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Please enable JavaScript to scan and solve your cube.</noscript>
+</body>
+</html>
